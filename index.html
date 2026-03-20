@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowel Counter</title>
+     <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+
+        function reverse(word){
+            let reversed = '';
+            for(let i=word.length-1; i>=0; i--){
+                reversed = reversed + word[i];
+            }
+            return reversed;
+        }
+
+        function IsPalindrome(word){
+            if(word.length < 3){
+                return false;
+            }
+            else{
+                return (word === reverse(word));
+            }
+            
+        }
+
+        $(document).ready(function(){
+
+
+            function IsVowel(character){
+                const vowels = "aeiouAEIOU";
+                return vowels.includes(character);
+            }
+
+            function countVowels(string){
+                let vowelCount = 0;
+                let counta = counte = counti = counto = countu = 0;
+                let countA = countE = countI = countO = countU = 0;
+
+                for(let i=0; i<string.length; i++){
+                    if(IsVowel(string[i])){
+                        vowelCount++;
+                        if(string[i] === 'a'){
+                            counta++;
+                        }
+                        if(string[i] === 'e'){
+                            counte++;
+                        }
+                        if(string[i] === 'i'){
+                            counti++;
+                        }
+                        if(string[i] === 'o'){
+                            counto++;
+                        }
+                        if(string[i] === 'u'){
+                            countu++;
+                        }
+
+                         if(string[i] === 'A'){
+                            countA++;
+                        }
+                        if(string[i] === 'E'){
+                            countE++;
+                        }
+                        if(string[i] === 'I'){
+                            countI++;
+                        }
+                        if(string[i] === 'O'){
+                            countO++;
+                        }
+                        if(string[i] === 'U'){
+                            countU++;
+                        }
+                    }
+                }
+                return { 
+                        a: counta,
+                        e: counte,
+                        i: counti,
+                        o: counto,
+                        u: countu,
+                        A: countA,
+                        E: countE,
+                        I: countI,
+                        O: countO,
+                        U: countU,
+                        totalVowels: vowelCount
+                 };
+            }
+
+            $("#btnCountVowels").click(function(){
+                let text = $("#text").val();
+
+                let words = text.split(" ");
+                let palindromes = '';
+                let palindromCount = 0;
+
+                for( let i=0; i<words.length; i++){
+                    if(IsPalindrome(words[i])){
+                        palindromCount++;
+                        palindromes = palindromes + ' ' + words[i];
+                    }
+                }
+
+
+                console.log(palindromCount, palindromes);
+
+                $("#palindromCount").html("Total number of Palindromes: " + palindromCount);
+                $('#palindromes').html("Palindromes: " + palindromes);
+
+                let objVowelCount = countVowels(text);
+                
+                $("#output").html("Total no of vowels: " + objVowelCount.totalVowels);
+                $("#a").html("a:" + objVowelCount.a );
+                $("#e").html("e:" + objVowelCount.e );
+                $("#i").html("i:" + objVowelCount.i );
+                $("#o").html("o:" + objVowelCount.o );
+                $("#u").html("u:" + objVowelCount.u );
+
+                $("#A").html("A:" + objVowelCount.A );
+                $("#E").html("E:" + objVowelCount.E );
+                $("#I").html("I:" + objVowelCount.I );
+                $("#O").html("O:" + objVowelCount.O );
+                $("#U").html("U:" + objVowelCount.U );
+
+            })
+
+
+
+        })
+
+    </script>
+</head>
+<body class="container">
+
+    <h1>Vowel Container</h1>
+
+    <textarea id="text" class="form-control mb-3" rows="10"></textarea>
+    <button class="btn btn-primary mb-3" id="btnCountVowels">Count Vowels</button>
+    <div id="output"></div>
+    <div id="a"></div>
+    <div id="e"></div>
+    <div id="i"></div>
+    <div id="o"></div>
+    <div id="u"></div>
+
+     <div id="A"></div>
+    <div id="E"></div>
+    <div id="I"></div>
+    <div id="O"></div>
+    <div id="U"></div>
+
+    <div id="palindromCount"></div>
+    <div id="palindromes"></div>
+
+    
+</body>
+</html>
